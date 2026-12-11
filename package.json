@@ -4,11 +4,19 @@
   "private": true,
   "buildDir": "./target",
   "scripts": {
+    "test": "jest --runInBand",
     "lint": "eslint 'src/**/*.ts'",
     "prettier:check": "prettier --check ./src",
     "prettier:fix": "prettier --write ./src",
     "build": "esbuild src/lambda.ts src/local.ts --bundle --platform=node --outdir=target",
     "local": "Stage=CODE ts-node ./src/local.ts"
+  },
+  "jest": {
+    "preset": "ts-jest",
+    "testEnvironment": "node",
+    "testMatch": [
+      "<rootDir>/src/**/*.test.ts"
+    ]
   },
   "dependencies": {
     "@aws-sdk/client-s3": "3.1181.0",
