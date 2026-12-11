@@ -35,6 +35,7 @@ jobs:
       - name: build
         run: |
           pnpm install
+          pnpm test
           pnpm lint
           pnpm build
 
