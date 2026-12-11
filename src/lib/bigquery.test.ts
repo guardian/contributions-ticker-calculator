@@ -46,6 +46,18 @@ const queryFor = async (countryCode: 'US' | 'AU'): Promise<string> => {
 	return query;
 };
 
+const holdingTotalFor = (
+	query: string,
+	frequency: 'once' | 'twice',
+): string => {
+	const match = query.match(
+		new RegExp(
+			`supporter_plus_or_tier_three__${frequency} AS \\(([\\s\\S]*?)\\n\\s*\\),`,
+		),
+	);
+	return match?.[1] ?? '';
+};
+
 describe('money ticker query', () => {
 	beforeEach(() => {
 		jest.spyOn(console, 'log').mockImplementation(() => {});
@@ -58,29 +70,33 @@ describe('money ticker query', () => {
 
 	it('uses net amount for the US once-payment holding total', async () => {
 		const query = await queryFor('US');
+		const total = holdingTotalFor(query, 'once');
 
-		expect(query).toContain(`SELECT SUM(${netAmountField}) AS amount`);
-		expect(query).not.toContain(unitPriceField);
+		expect(total).toContain(`SELECT SUM(${netAmountField}) AS amount`);
+		expect(total).not.toContain(unitPriceField);
 	});
 
 	it('uses net amount for the US twice-payment holding total', async () => {
 		const query = await queryFor('US');
+		const total = holdingTotalFor(query, 'twice');
 
-		expect(query).toContain(`SELECT SUM(${netAmountField})*2 AS amount`);
-		expect(query).not.toContain(unitPriceField);
+		expect(total).toContain(`SELECT SUM(${netAmountField})*2 AS amount`);
+		expect(total).not.toContain(unitPriceField);
 	});
 
 	it('retains unit price for the Australia once-payment holding total', async () => {
 		const query = await queryFor('AU');
+		const total = holdingTotalFor(query, 'once');
 
-		expect(query).toContain(`SELECT SUM(${unitPriceField}) AS amount`);
-		expect(query).not.toContain(netAmountField);
+		expect(total).toContain(`SELECT SUM(${unitPriceField}) AS amount`);
+		expect(total).not.toContain(netAmountField);
 	});
 
 	it('retains unit price for the Australia twice-payment holding total', async () => {
 		const query = await queryFor('AU');
+		const total = holdingTotalFor(query, 'twice');
 
-		expect(query).toContain(`SELECT SUM(${unitPriceField})*2 AS amount`);
-		expect(query).not.toContain(netAmountField);
+		expect(total).toContain(`SELECT SUM(${unitPriceField})*2 AS amount`);
+		expect(total).not.toContain(netAmountField);
 	});
 });
