@@ -22,7 +22,7 @@ export const buildAuthClient = (
 		if (authClient) {
 			resolve(authClient);
 		} else {
-            reject(new Error('Failed to create Google Auth Client'));
+			reject(new Error('Failed to create Google Auth Client'));
 		}
 	});
 
@@ -168,7 +168,7 @@ const buildSupporterCountQuery = (
         SELECT COUNT(*) AS amount
         FROM datalake.fact_acquisition_event
         WHERE event_timestamp >= '${config.StartDate}' AND event_timestamp < '${config.EndDate}'
-        AND product IN ('CONTRIBUTION', 'RECURRING_CONTRIBUTION', 'SUPPORTER_PLUS', 'TIER_THREE')
+        AND product IN ('CONTRIBUTION', 'RECURRING_CONTRIBUTION', 'SUPPORTER_PLUS', 'TIER_THREE', 'DIGITAL_SUBSCRIPTION')
     `;
 };
 
@@ -196,5 +196,5 @@ export const runQuery = async (
 		return resultData[0].amount;
 	}
 
-    return Promise.reject(new Error('No data returned from BigQuery'));
+	return Promise.reject(new Error('No data returned from BigQuery'));
 };
