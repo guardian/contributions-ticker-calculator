@@ -168,7 +168,7 @@ const buildSupporterCountQuery = (
         SELECT COUNT(*) AS amount
         FROM datalake.fact_acquisition_event
         WHERE event_timestamp >= '${config.StartDate}' AND event_timestamp < '${config.EndDate}'
-        AND product IN ('CONTRIBUTION', 'RECURRING_CONTRIBUTION', 'SUPPORTER_PLUS', 'TIER_THREE')
+        AND product IN ('CONTRIBUTION', 'RECURRING_CONTRIBUTION', 'SUPPORTER_PLUS', 'TIER_THREE', 'DIGITAL_SUBSCRIPTION')
     `;
 };
 
